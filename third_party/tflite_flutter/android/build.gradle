@@ -1,0 +1,56 @@
+
+group 'org.tensorflow.tflite_flutter'
+version '1.0'
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.6.1'
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion 36
+
+    namespace 'org.tensorflow.tflite_flutter'
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    defaultConfig {
+        minSdkVersion 19
+    }
+}
+
+// Dong bo Kotlin JVM Target voi Java Target 11.
+tasks.configureEach { task ->
+    if (task.name.endsWith('Kotlin') &&
+        task.hasProperty('compilerOptions')) {
+
+        task.compilerOptions.jvmTarget.set(
+            org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+        )
+    }
+}
+
+dependencies {
+    def litert_version = "1.4.0"
+
+    implementation("com.google.ai.edge.litert:litert:${litert_version}")
+    implementation("com.google.ai.edge.litert:litert-gpu:${litert_version}")
+}

@@ -1,0 +1,109 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:tflite_flutter/tflite_flutter.dart';
+
+class ObjectDetectionService {
+static const String modelPath =
+    'assets/models/efficientdet_lite0_detection.tflite';
+
+static const String labelsPath =
+    'assets/models/labels_detection.txt';
+
+  Interpreter? _interpreter;
+
+  List<String> _labels = [];
+
+  bool get isInitialized => _interpreter != null;
+
+  List<String> get labels => List.unmodifiable(_labels);
+
+  // Khởi tạo mô hình AI.
+  Future<void> initialize() async {
+    if (isInitialized) return;
+
+    Interpreter? interpreter;
+
+    try {
+      final labelsData = await rootBundle.loadString(labelsPath);
+
+      // Giữ nguyên vị trí các nhãn.
+      final labels = labelsData
+          .split(RegExp(r'\r?\n'))
+          .map((label) => label.trim())
+          .toList();
+
+      // Loại bỏ dòng thừa do ký tự xuống dòng cuối file.
+      if (labels.isNotEmpty && labels.last.isEmpty) {
+        labels.removeLast();
+      }
+
+      final options = InterpreterOptions()..threads = 2;
+
+      interpreter = await Interpreter.fromAsset(modelPath, options: options);
+
+      _interpreter = interpreter;
+      _labels = labels;
+
+      debugPrint('========== AI MODEL ==========');
+      debugPrint('Model loaded successfully');
+      debugPrint('Labels count: ${_labels.length}');
+
+      printTensorInformation();
+
+      debugPrint('==============================');
+    } catch (error) {
+      interpreter?.close();
+
+      _interpreter = null;
+      _labels = [];
+
+      debugPrint('Model initialization failed: $error');
+
+      rethrow;
+    }
+  }
+
+  // In thông tin tensor đầu vào và đầu ra.
+  void printTensorInformation() {
+    final interpreter = _interpreter;
+
+    if (interpreter == null) return;
+
+    final inputTensors = interpreter.getInputTensors();
+
+    final outputTensors = interpreter.getOutputTensors();
+
+    debugPrint('INPUT TENSORS: ${inputTensors.length}');
+
+    for (int i = 0; i < inputTensors.length; i++) {
+      final tensor = inputTensors[i];
+
+      debugPrint('Input [$i]');
+      debugPrint('  Name: ${tensor.name}');
+      debugPrint('  Shape: ${tensor.shape}');
+      debugPrint('  Type: ${tensor.type}');
+      debugPrint('  Scale: ${tensor.params.scale}');
+      debugPrint('  ZeroPoint: ${tensor.params.zeroPoint}');
+    }
+
+    debugPrint('OUTPUT TENSORS: ${outputTensors.length}');
+
+    for (int i = 0; i < outputTensors.length; i++) {
+      final tensor = outputTensors[i];
+
+      debugPrint('Output [$i]');
+      debugPrint('  Name: ${tensor.name}');
+      debugPrint('  Shape: ${tensor.shape}');
+      debugPrint('  Type: ${tensor.type}');
+      debugPrint('  Scale: ${tensor.params.scale}');
+      debugPrint('  ZeroPoint: ${tensor.params.zeroPoint}');
+    }
+  }
+
+  // Giải phóng tài nguyên mô hình.
+  void dispose() {
+    _interpreter?.close();
+    _interpreter = null;
+    _labels = [];
+  }
+}

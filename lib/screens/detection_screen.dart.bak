@@ -1,0 +1,399 @@
+import 'dart:async';
+
+import 'package:camera/camera.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../constants/app_constants.dart';
+import '../services/camera_service.dart';
+
+class DetectionScreen extends StatefulWidget {
+  final bool autoInitialize;
+
+  const DetectionScreen({super.key, this.autoInitialize = true});
+
+  @override
+  State<DetectionScreen> createState() => _DetectionScreenState();
+}
+
+class _DetectionScreenState extends State<DetectionScreen>
+    with WidgetsBindingObserver {
+  final CameraService _cameraService = CameraService();
+
+  bool _isLoading = false;
+  bool _isForeground = true;
+  bool _isPaused = false;
+  bool _isDisposed = false;
+
+  String? _errorMessage;
+
+  // Đảm bảo các thao tác camera chạy tuần tự.
+  Future<void> _cameraTask = Future<void>.value();
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addObserver(this);
+
+    if (widget.autoInitialize) {
+      _initializeCamera();
+    }
+  }
+
+  // Đưa thao tác camera vào hàng đợi.
+  Future<void> _enqueueCameraTask(Future<void> Function() task) {
+    _cameraTask = _cameraTask.then((_) async {
+      try {
+        await task();
+      } catch (error) {
+        debugPrint('Camera task error: $error');
+      }
+    });
+
+    return _cameraTask;
+  }
+
+  // Theo dõi trạng thái ứng dụng.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+
+    if (!widget.autoInitialize || _isDisposed) {
+      return;
+    }
+
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _isForeground = true;
+
+        if (_isPaused) {
+          _initializeCamera();
+        }
+        break;
+
+      case AppLifecycleState.inactive:
+        // Không đóng camera ngay khi xuất hiện
+        // hộp thoại cấp quyền Android.
+        break;
+
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.detached:
+        _isForeground = false;
+
+        if (!_isPaused) {
+          _releaseCamera();
+        }
+        break;
+    }
+  }
+
+  // Khởi tạo camera.
+  Future<void> _initializeCamera() async {
+    if (_isDisposed || !_isForeground) return;
+
+    await _enqueueCameraTask(() async {
+      if (!mounted ||
+          _isDisposed ||
+          !_isForeground ||
+          _cameraService.isInitialized) {
+        return;
+      }
+
+      setState(() {
+        _isLoading = true;
+        _isPaused = false;
+        _errorMessage = null;
+      });
+
+      try {
+        await _cameraService.initializeCamera();
+
+        if (!mounted || _isDisposed || !_isForeground) {
+          await _cameraService.dispose();
+          return;
+        }
+
+        setState(() {
+          _isLoading = false;
+        });
+      } on CameraException catch (error) {
+        if (!mounted || _isDisposed || !_isForeground) {
+          return;
+        }
+
+        setState(() {
+          _isLoading = false;
+
+          switch (error.code) {
+            case 'CameraAccessDenied':
+              _errorMessage = 'Bạn chưa cấp quyền truy cập camera.';
+              break;
+
+            case 'CameraAccessDeniedWithoutPrompt':
+              _errorMessage =
+                  'Hãy cấp quyền camera trong phần '
+                  'Cài đặt của thiết bị.';
+              break;
+
+            case 'CameraAccessRestricted':
+              _errorMessage = 'Quyền sử dụng camera bị hạn chế.';
+              break;
+
+            default:
+              _errorMessage = error.description ?? 'Không thể mở camera.';
+          }
+        });
+      } catch (error) {
+        if (!mounted || _isDisposed || !_isForeground) {
+          return;
+        }
+
+        setState(() {
+          _isLoading = false;
+          _errorMessage = 'Lỗi camera: $error';
+        });
+      }
+    });
+  }
+
+  // Giải phóng camera khi ứng dụng xuống nền.
+  Future<void> _releaseCamera() async {
+    if (mounted && !_isDisposed) {
+      setState(() {
+        _isPaused = true;
+        _isLoading = false;
+        _errorMessage = null;
+      });
+    }
+
+    await _enqueueCameraTask(() async {
+      await _cameraService.dispose();
+    });
+  }
+
+  // Giải phóng tài nguyên khi thoát màn hình.
+  @override
+  void dispose() {
+    _isDisposed = true;
+
+    WidgetsBinding.instance.removeObserver(this);
+
+    unawaited(
+      _enqueueCameraTask(() async {
+        await _cameraService.dispose();
+      }),
+    );
+
+    super.dispose();
+  }
+
+  // Xây dựng khu vực hiển thị camera.
+  Widget _buildCameraPreview() {
+    if (_isPaused) {
+      return const Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.pause_circle_outline,
+              size: 64,
+              color: AppConstants.textSecondary,
+            ),
+            SizedBox(height: 16),
+            Text('Camera đang tạm dừng'),
+          ],
+        ),
+      );
+    }
+
+    if (_isLoading) {
+      return const Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(color: AppConstants.accentColor),
+            SizedBox(height: 16),
+            Text('Đang khởi tạo camera...'),
+          ],
+        ),
+      );
+    }
+
+    if (_errorMessage != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.error_outline,
+                size: 64,
+                color: AppConstants.errorColor,
+              ),
+              const SizedBox(height: 16),
+              Text(_errorMessage!, textAlign: TextAlign.center),
+              const SizedBox(height: 20),
+              ElevatedButton.icon(
+                onPressed: _initializeCamera,
+                icon: const Icon(Icons.refresh),
+                label: const Text('Thử lại'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final controller = _cameraService.controller;
+
+    if (controller == null || !controller.value.isInitialized) {
+      return const Center(child: Text('Camera chưa sẵn sàng'));
+    }
+
+    return Center(child: CameraPreview(controller));
+  }
+
+  // Lấy nội dung trạng thái camera.
+  String _getCameraStatus() {
+    if (_isPaused) {
+      return 'Camera đang tạm dừng';
+    }
+
+    if (_isLoading) {
+      return 'Đang khởi tạo';
+    }
+
+    if (_errorMessage != null) {
+      return 'Lỗi camera';
+    }
+
+    if (_cameraService.isInitialized) {
+      return 'Camera đang hoạt động';
+    }
+
+    return 'Camera chưa sẵn sàng';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isCameraReady =
+        !_isPaused &&
+        !_isLoading &&
+        _errorMessage == null &&
+        _cameraService.isInitialized;
+
+    final Color statusColor = isCameraReady
+        ? AppConstants.successColor
+        : _errorMessage != null
+        ? AppConstants.errorColor
+        : AppConstants.textSecondary;
+
+    return Scaffold(
+      backgroundColor: AppConstants.backgroundColor,
+      appBar: AppBar(
+        title: const Text('Quét vật thể'),
+        centerTitle: true,
+        backgroundColor: AppConstants.backgroundColor,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 16),
+            child: Icon(Icons.qr_code_scanner, color: AppConstants.accentColor),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              // Khu vực hiển thị camera.
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.circular(
+                      AppConstants.borderRadius,
+                    ),
+                    border: Border.all(
+                      color: AppConstants.textSecondary,
+                      width: 0.5,
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(
+                      AppConstants.borderRadius,
+                    ),
+                    child: _buildCameraPreview(),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Trạng thái camera.
+              Row(
+                children: [
+                  Icon(Icons.circle, size: 12, color: statusColor),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _getCameraStatus(),
+                      style: TextStyle(color: statusColor),
+                    ),
+                  ),
+                  const Text(
+                    '0 vật thể',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 16),
+
+              // Khu vực kết quả nhận diện.
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: AppConstants.surfaceColor,
+                  borderRadius: BorderRadius.circular(
+                    AppConstants.borderRadius,
+                  ),
+                ),
+                child: const Column(
+                  children: [
+                    Icon(
+                      Icons.search,
+                      size: 32,
+                      color: AppConstants.textSecondary,
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Chưa có kết quả nhận diện',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppConstants.textSecondary),
+                    ),
+                    SizedBox(height: 6),
+                    Text(
+                      'Mô hình AI chưa được tích hợp',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppConstants.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 16),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
