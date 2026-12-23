@@ -1,0 +1,68 @@
+{
+  "primary_model_id": "yolo11n-coco",
+  "models": [
+    {
+      "model_id": "yolo11n-coco",
+      "display_name": "YOLO11 Nano (COCO 80)",
+      "version": "11.0.0",
+      "runtime": "ultralytics-pytorch-server",
+      "weights_file": "yolo11n.pt",
+      "file_hash": "auto-verified-at-startup",
+      "format": "pytorch_pt",
+      "input_size": [640, 640],
+      "normalization": "float32_div_255_rgb_letterbox",
+      "coordinate_format": "pixel_xyxy_with_image_dims",
+      "nms_policy": {
+        "default_confidence": 0.45,
+        "default_iou": 0.5,
+        "max_detections": 20
+      },
+      "license": "AGPL-3.0 (Ultralytics — academic/non-commercial demo; verify commercial licensing before public release)",
+      "published_at": "2026-12-19",
+      "label_set": "coco-80",
+      "notes": "Primary detection model for English Vision 6 v3.0 server inference."
+    },
+    {
+      "model_id": "yolo11n-tflite-offline",
+      "display_name": "YOLO11 Nano TFLite (On-Device Offline — SCAN-08)",
+      "version": "11.0.0",
+      "runtime": "tflite-on-device-yolo",
+      "weights_file": "assets/models/yolo11n_float16.tflite",
+      "file_hash": "generated-by-export_yolo_tflite.py",
+      "format": "tflite_float32_letterbox",
+      "input_size": [640, 640],
+      "normalization": "float32_div_255_rgb_letterbox_114",
+      "coordinate_format": "cx_cy_w_h_single_tensor_84x8400_with_nms",
+      "nms_policy": {
+        "default_confidence": 0.45,
+        "default_iou": 0.5,
+        "max_detections": 20
+      },
+      "license": "AGPL-3.0 (Ultralytics — academic/non-commercial demo)",
+      "published_at": "2026-12-23",
+      "label_set": "coco-80",
+      "notes": "Dedicated YOLO TFLite parser isolated from EfficientDet 4-tensor parser (AT-08)."
+    },
+    {
+      "model_id": "efficientdet-lite0-legacy",
+      "display_name": "EfficientDet Lite0 (Legacy On-Device Baseline)",
+      "version": "1.0.0",
+      "runtime": "tflite-on-device",
+      "weights_file": "assets/models/efficientdet_lite0_detection.tflite",
+      "file_hash": "repo-asset-c47ded6",
+      "format": "tflite_uint8",
+      "input_size": [320, 320],
+      "normalization": "uint8_0_255_rgb_resize",
+      "coordinate_format": "normalized_ymin_xmin_ymax_xmax",
+      "nms_policy": {
+        "default_confidence": 0.5,
+        "default_iou": 0.5,
+        "max_detections": 25
+      },
+      "license": "Apache-2.0",
+      "published_at": "2026-12-08",
+      "label_set": "coco-90-with-gaps",
+      "notes": "Inherited from source repository for SCAN-09 comparison and offline fallback."
+    }
+  ]
+}

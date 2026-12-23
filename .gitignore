@@ -46,3 +46,22 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Gradle caches in third_party plugins
+**/.gradle/
+
+# Backend Python / FastAPI / AI artifacts
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.env
+backend/*.db
+backend/*.sqlite3
+backend/media/
+ai_models/*.pt
+ai_models/*.onnx
+ai_models/*.tflite
+*.pyc
+.pytest_cache/
+

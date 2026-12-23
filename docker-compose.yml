@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: english_vision6_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ev6_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ev6_password}
+      POSTGRES_DB: ${POSTGRES_DB:-english_vision6}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ev6_user} -d ${POSTGRES_DB:-english_vision6}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: english_vision6_api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ev6_user}:${POSTGRES_PASSWORD:-ev6_password}@postgres:5432/${POSTGRES_DB:-english_vision6}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-secret-in-production-min-32-chars}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      YOLO_MODEL_ID: ${YOLO_MODEL_ID:-yolo11n-coco}
+      YOLO_MODEL_PATH: ${YOLO_MODEL_PATH:-/app/ai_models/yolo11n.pt}
+      DEFAULT_CONFIDENCE_THRESHOLD: ${DEFAULT_CONFIDENCE_THRESHOLD:-0.45}
+      DEFAULT_IOU_THRESHOLD: ${DEFAULT_IOU_THRESHOLD:-0.50}
+      ENABLE_TTS_BACKEND: ${ENABLE_TTS_BACKEND:-true}
+      AUTO_SEED: ${AUTO_SEED:-true}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ai_models:/app/ai_models
+      - backend_media:/app/media
+
+volumes:
+  postgres_data:
+  backend_media:
