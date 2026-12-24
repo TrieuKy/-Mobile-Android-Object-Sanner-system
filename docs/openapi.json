@@ -1,0 +1,3888 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "English Vision 6 API",
+    "description": "Backend REST API cho ứng dụng học tiếng Anh lớp 6 tích hợp camera nhận diện đa vật thể YOLO (English Vision 6 v3.0).",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "Auth & Users"
+        ],
+        "summary": "Register",
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Auth & Users"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth & Users"
+        ],
+        "summary": "Refresh Token",
+        "operationId": "refresh_token_api_v1_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth & Users"
+        ],
+        "summary": "Logout",
+        "operationId": "logout_api_v1_auth_logout_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/me": {
+      "get": {
+        "tags": [
+          "Auth & Users"
+        ],
+        "summary": "Get Me",
+        "operationId": "get_me_api_v1_users_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Auth & Users"
+        ],
+        "summary": "Delete Me",
+        "operationId": "delete_me_api_v1_users_me_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/me/settings": {
+      "patch": {
+        "tags": [
+          "Auth & Users"
+        ],
+        "summary": "Update My Settings",
+        "operationId": "update_my_settings_api_v1_users_me_settings_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSettingsUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSettingsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "tags": [
+          "AI Detection & Models"
+        ],
+        "summary": "List Models",
+        "operationId": "list_models_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AIModelOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Models Api V1 Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/detections/images": {
+      "post": {
+        "tags": [
+          "AI Detection & Models"
+        ],
+        "summary": "Detect Single Image",
+        "operationId": "detect_single_image_api_v1_detections_images_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_detect_single_image_api_v1_detections_images_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetectionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/detections/batch": {
+      "post": {
+        "tags": [
+          "AI Detection & Models"
+        ],
+        "summary": "Detect Batch Images",
+        "operationId": "detect_batch_images_api_v1_detections_batch_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_detect_batch_images_api_v1_detections_batch_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchDetectionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/vocabulary/resolve": {
+      "post": {
+        "tags": [
+          "AI Detection & Models"
+        ],
+        "summary": "Resolve Vocabulary Labels",
+        "operationId": "resolve_vocabulary_labels_api_v1_vocabulary_resolve_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VocabularyResolveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VocabularyResolveResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/topics": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "List Topics",
+        "operationId": "list_topics_api_v1_topics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TopicOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Topics Api V1 Topics Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/topics/{topic_id}/lessons": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Get Topic Lessons",
+        "operationId": "get_topic_lessons_api_v1_topics__topic_id__lessons_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "topic_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Topic Id"
+            }
+          },
+          {
+            "name": "scannable_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Scannable Only"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VocabularyOut"
+                  },
+                  "title": "Response Get Topic Lessons Api V1 Topics  Topic Id  Lessons Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vocabulary": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "List Vocabulary",
+        "operationId": "list_vocabulary_api_v1_vocabulary_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "topic_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Topic Id"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "scannable_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Scannable Only"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VocabularyOut"
+                  },
+                  "title": "Response List Vocabulary Api V1 Vocabulary Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vocabulary/{vocab_id}": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Get Vocabulary Detail",
+        "operationId": "get_vocabulary_detail_api_v1_vocabulary__vocab_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "vocab_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Vocab Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VocabularyOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scans": {
+      "post": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Record Scan Session",
+        "description": "Saves scan learning metadata ONLY — never stores raw camera photos.",
+        "operationId": "record_scan_session_api_v1_scans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanBatchCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ScanHistoryOut"
+                  },
+                  "type": "array",
+                  "title": "Response Record Scan Session Api V1 Scans Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Get Scan History",
+        "operationId": "get_scan_history_api_v1_history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 30,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ScanHistoryOut"
+                  },
+                  "title": "Response Get Scan History Api V1 History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/progress": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Get Progress Summary",
+        "operationId": "get_progress_summary_api_v1_progress_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressSummaryOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Update Learning Progress",
+        "operationId": "update_learning_progress_api_v1_progress_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgressUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/review": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Get Review Queue",
+        "operationId": "get_review_queue_api_v1_review_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 15,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewQueueItemOut"
+                  },
+                  "title": "Response Get Review Queue Api V1 Review Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Submit Review Result",
+        "operationId": "submit_review_result_api_v1_review_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewSubmitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quizzes/{topic_id}": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Get Topic Quiz",
+        "operationId": "get_topic_quiz_api_v1_quizzes__topic_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "topic_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Topic Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 25,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "vocabulary_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Vocabulary Id"
+            }
+          },
+          {
+            "name": "question_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Question Type"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizStartResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quizzes/submit": {
+      "post": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Submit Quiz",
+        "operationId": "submit_quiz_api_v1_quizzes_submit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuizSubmitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizSubmitResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/speech/tts": {
+      "post": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Create Tts Audio",
+        "operationId": "create_tts_audio_api_v1_speech_tts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TtsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TtsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/speech/stt": {
+      "post": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Verify Spoken Word",
+        "description": "FR10: Compares recognized speech transcript against target word.\nPer spec Section 4: never fabricates phonetic pronunciation percentage scores,\nand never stores raw user audio.",
+        "operationId": "verify_spoken_word_api_v1_speech_stt_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SttVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SttVerifyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/recommendations": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Get Recommendations",
+        "operationId": "get_recommendations_api_v1_recommendations_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/offline-bundle": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Get Offline Bundle",
+        "description": "Provides full curriculum + YOLO label mappings for SCAN-08 offline scanning.",
+        "operationId": "get_offline_bundle_api_v1_offline_bundle_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "yolo11n-coco",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflineBundleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/missions": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "List Missions",
+        "operationId": "list_missions_api_v1_missions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MissionOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Missions Api V1 Missions Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/missions/{mission_id}/complete": {
+      "post": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Complete Mission",
+        "operationId": "complete_mission_api_v1_missions__mission_id__complete_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Mission Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MissionCompleteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MissionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/rewards": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "List Rewards",
+        "operationId": "list_rewards_api_v1_rewards_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RewardOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Rewards Api V1 Rewards Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/vocabulary": {
+      "post": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Admin Create Vocabulary",
+        "operationId": "admin_create_vocabulary_api_v1_admin_vocabulary_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VocabularyCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VocabularyOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/vocabulary/{vocab_id}": {
+      "patch": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Admin Update Vocabulary",
+        "operationId": "admin_update_vocabulary_api_v1_admin_vocabulary__vocab_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "vocab_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Vocab Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VocabularyUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VocabularyOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Admin Delete Vocabulary",
+        "operationId": "admin_delete_vocabulary_api_v1_admin_vocabulary__vocab_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "vocab_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Vocab Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/stats": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Admin Dashboard Stats",
+        "operationId": "admin_dashboard_stats_api_v1_admin_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStatsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/detection-labels": {
+      "get": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Admin List Detection Labels",
+        "operationId": "admin_list_detection_labels_api_v1_admin_detection_labels_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "yolo11n-coco",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminDetectionLabelOut"
+                  },
+                  "title": "Response Admin List Detection Labels Api V1 Admin Detection Labels Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/detection-labels/{label_id}": {
+      "patch": {
+        "tags": [
+          "Curriculum, Quizzes, Progress & Missions"
+        ],
+        "summary": "Admin Update Detection Label",
+        "operationId": "admin_update_detection_label_api_v1_admin_detection_labels__label_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Label Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminDetectionLabelUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDetectionLabelOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AIModelOut": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "runtime": {
+            "type": "string",
+            "title": "Runtime"
+          },
+          "input_size": {
+            "type": "string",
+            "title": "Input Size"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "default_conf": {
+            "type": "number",
+            "title": "Default Conf"
+          },
+          "default_iou": {
+            "type": "number",
+            "title": "Default Iou"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "mapped_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Mapped Labels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "display_name",
+          "version",
+          "runtime",
+          "input_size",
+          "license",
+          "default_conf",
+          "default_iou",
+          "is_active"
+        ],
+        "title": "AIModelOut"
+      },
+      "AdminDetectionLabelOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "model_label": {
+            "type": "string",
+            "title": "Model Label"
+          },
+          "vocabulary_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vocabulary Id"
+          },
+          "word": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Word"
+          },
+          "meaning_vi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meaning Vi"
+          },
+          "verified_by_teacher": {
+            "type": "boolean",
+            "title": "Verified By Teacher"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "model_id",
+          "model_label",
+          "vocabulary_id",
+          "verified_by_teacher"
+        ],
+        "title": "AdminDetectionLabelOut"
+      },
+      "AdminDetectionLabelUpdate": {
+        "properties": {
+          "vocabulary_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vocabulary Id"
+          },
+          "verified_by_teacher": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By Teacher"
+          }
+        },
+        "type": "object",
+        "title": "AdminDetectionLabelUpdate"
+      },
+      "AdminHardWordOut": {
+        "properties": {
+          "vocabulary_id": {
+            "type": "integer",
+            "title": "Vocabulary Id"
+          },
+          "word": {
+            "type": "string",
+            "title": "Word"
+          },
+          "meaning_vi": {
+            "type": "string",
+            "title": "Meaning Vi"
+          },
+          "attempt_count": {
+            "type": "integer",
+            "title": "Attempt Count"
+          },
+          "correct_count": {
+            "type": "integer",
+            "title": "Correct Count"
+          },
+          "miss_count": {
+            "type": "integer",
+            "title": "Miss Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vocabulary_id",
+          "word",
+          "meaning_vi",
+          "attempt_count",
+          "correct_count",
+          "miss_count"
+        ],
+        "title": "AdminHardWordOut"
+      },
+      "AdminStatsResponse": {
+        "properties": {
+          "total_students": {
+            "type": "integer",
+            "title": "Total Students"
+          },
+          "total_vocabularies": {
+            "type": "integer",
+            "title": "Total Vocabularies"
+          },
+          "total_scans": {
+            "type": "integer",
+            "title": "Total Scans"
+          },
+          "total_completed_quizzes": {
+            "type": "integer",
+            "title": "Total Completed Quizzes"
+          },
+          "verified_label_mappings": {
+            "type": "integer",
+            "title": "Verified Label Mappings"
+          },
+          "topic_stats": {
+            "items": {
+              "$ref": "#/components/schemas/AdminTopicStatOut"
+            },
+            "type": "array",
+            "title": "Topic Stats"
+          },
+          "hardest_words": {
+            "items": {
+              "$ref": "#/components/schemas/AdminHardWordOut"
+            },
+            "type": "array",
+            "title": "Hardest Words"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_students",
+          "total_vocabularies",
+          "total_scans",
+          "total_completed_quizzes",
+          "verified_label_mappings",
+          "topic_stats",
+          "hardest_words"
+        ],
+        "title": "AdminStatsResponse"
+      },
+      "AdminTopicStatOut": {
+        "properties": {
+          "topic_id": {
+            "type": "integer",
+            "title": "Topic Id"
+          },
+          "name_en": {
+            "type": "string",
+            "title": "Name En"
+          },
+          "name_vi": {
+            "type": "string",
+            "title": "Name Vi"
+          },
+          "vocabulary_count": {
+            "type": "integer",
+            "title": "Vocabulary Count"
+          },
+          "learned_entries": {
+            "type": "integer",
+            "title": "Learned Entries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "topic_id",
+          "name_en",
+          "name_vi",
+          "vocabulary_count",
+          "learned_entries"
+        ],
+        "title": "AdminTopicStatOut"
+      },
+      "BatchDetectionResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/DetectionResponse"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "title": "BatchDetectionResponse"
+      },
+      "Body_detect_batch_images_api_v1_detections_batch_post": {
+        "properties": {
+          "images": {
+            "items": {
+              "type": "string",
+              "format": "binary",
+              "contentMediaType": "application/octet-stream"
+            },
+            "type": "array",
+            "title": "Images",
+            "description": "Tối đa 5 ảnh mỗi lượt"
+          },
+          "confidence_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Threshold"
+          },
+          "iou_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Iou Threshold"
+          },
+          "topic_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "images"
+        ],
+        "title": "Body_detect_batch_images_api_v1_detections_batch_post"
+      },
+      "Body_detect_single_image_api_v1_detections_images_post": {
+        "properties": {
+          "image": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "Image",
+            "description": "Ảnh JPEG/PNG/WEBP tối đa 5MB"
+          },
+          "confidence_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Threshold"
+          },
+          "iou_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Iou Threshold"
+          },
+          "topic_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "image"
+        ],
+        "title": "Body_detect_single_image_api_v1_detections_images_post"
+      },
+      "DetectionItemOut": {
+        "properties": {
+          "class_id": {
+            "type": "integer",
+            "title": "Class Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "bbox_xyxy": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Bbox Xyxy"
+          },
+          "bbox_norm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Bbox Norm"
+          },
+          "supported": {
+            "type": "boolean",
+            "title": "Supported"
+          },
+          "in_selected_topic": {
+            "type": "boolean",
+            "title": "In Selected Topic",
+            "default": true
+          },
+          "status_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Message"
+          },
+          "vocabulary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VocabularyOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "class_id",
+          "label",
+          "confidence",
+          "bbox_xyxy",
+          "bbox_norm",
+          "supported"
+        ],
+        "title": "DetectionItemOut"
+      },
+      "DetectionResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "image_width": {
+            "type": "integer",
+            "title": "Image Width"
+          },
+          "image_height": {
+            "type": "integer",
+            "title": "Image Height"
+          },
+          "latency_ms": {
+            "type": "number",
+            "title": "Latency Ms"
+          },
+          "detections": {
+            "items": {
+              "$ref": "#/components/schemas/DetectionItemOut"
+            },
+            "type": "array",
+            "title": "Detections"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "image_width",
+          "image_height",
+          "latency_ms",
+          "detections"
+        ],
+        "title": "DetectionResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "MissionCompleteRequest": {
+        "properties": {
+          "detected_label": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Detected Label"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "consecutive_frames": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Consecutive Frames",
+            "default": 2
+          }
+        },
+        "type": "object",
+        "required": [
+          "detected_label",
+          "confidence"
+        ],
+        "title": "MissionCompleteRequest"
+      },
+      "MissionOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title_en": {
+            "type": "string",
+            "title": "Title En"
+          },
+          "title_vi": {
+            "type": "string",
+            "title": "Title Vi"
+          },
+          "target_label": {
+            "type": "string",
+            "title": "Target Label"
+          },
+          "vocabulary_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vocabulary Id"
+          },
+          "word": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Word"
+          },
+          "min_confidence": {
+            "type": "number",
+            "title": "Min Confidence"
+          },
+          "required_frames": {
+            "type": "integer",
+            "title": "Required Frames"
+          },
+          "reward_points": {
+            "type": "integer",
+            "title": "Reward Points"
+          },
+          "completed": {
+            "type": "boolean",
+            "title": "Completed",
+            "default": false
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "title_en",
+          "title_vi",
+          "target_label",
+          "vocabulary_id",
+          "min_confidence",
+          "required_frames",
+          "reward_points"
+        ],
+        "title": "MissionOut"
+      },
+      "OfflineBundleResponse": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/TopicOut"
+            },
+            "type": "array",
+            "title": "Topics"
+          },
+          "vocabularies": {
+            "items": {
+              "$ref": "#/components/schemas/VocabularyOut"
+            },
+            "type": "array",
+            "title": "Vocabularies"
+          },
+          "label_mappings": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Label Mappings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "model_id",
+          "topics",
+          "vocabularies",
+          "label_mappings"
+        ],
+        "title": "OfflineBundleResponse"
+      },
+      "ProgressItemOut": {
+        "properties": {
+          "vocabulary_id": {
+            "type": "integer",
+            "title": "Vocabulary Id"
+          },
+          "word": {
+            "type": "string",
+            "title": "Word"
+          },
+          "ipa": {
+            "type": "string",
+            "title": "Ipa"
+          },
+          "meaning_vi": {
+            "type": "string",
+            "title": "Meaning Vi"
+          },
+          "topic_id": {
+            "type": "integer",
+            "title": "Topic Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "correct_count": {
+            "type": "integer",
+            "title": "Correct Count"
+          },
+          "attempt_count": {
+            "type": "integer",
+            "title": "Attempt Count"
+          },
+          "last_review_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Review At"
+          },
+          "next_review_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Review At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vocabulary_id",
+          "word",
+          "ipa",
+          "meaning_vi",
+          "topic_id",
+          "status",
+          "correct_count",
+          "attempt_count",
+          "last_review_at",
+          "next_review_at"
+        ],
+        "title": "ProgressItemOut"
+      },
+      "ProgressSummaryOut": {
+        "properties": {
+          "total_vocabularies": {
+            "type": "integer",
+            "title": "Total Vocabularies"
+          },
+          "learned_count": {
+            "type": "integer",
+            "title": "Learned Count"
+          },
+          "mastered_count": {
+            "type": "integer",
+            "title": "Mastered Count"
+          },
+          "due_review_count": {
+            "type": "integer",
+            "title": "Due Review Count"
+          },
+          "total_scans": {
+            "type": "integer",
+            "title": "Total Scans"
+          },
+          "total_quiz_points": {
+            "type": "integer",
+            "title": "Total Quiz Points"
+          },
+          "accuracy_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy Percent"
+          },
+          "daily_goal": {
+            "type": "integer",
+            "title": "Daily Goal"
+          },
+          "today_learned_count": {
+            "type": "integer",
+            "title": "Today Learned Count"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressItemOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_vocabularies",
+          "learned_count",
+          "mastered_count",
+          "due_review_count",
+          "total_scans",
+          "total_quiz_points",
+          "accuracy_percent",
+          "daily_goal",
+          "today_learned_count",
+          "items"
+        ],
+        "title": "ProgressSummaryOut"
+      },
+      "ProgressUpdateRequest": {
+        "properties": {
+          "vocabulary_id": {
+            "type": "integer",
+            "title": "Vocabulary Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "learning",
+              "learned",
+              "mastered"
+            ],
+            "title": "Status",
+            "default": "learned"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vocabulary_id"
+        ],
+        "title": "ProgressUpdateRequest"
+      },
+      "QuizAnswerFeedbackOut": {
+        "properties": {
+          "question_id": {
+            "type": "integer",
+            "title": "Question Id"
+          },
+          "vocabulary_id": {
+            "type": "integer",
+            "title": "Vocabulary Id"
+          },
+          "selected_answer": {
+            "type": "string",
+            "title": "Selected Answer"
+          },
+          "correct_answer": {
+            "type": "string",
+            "title": "Correct Answer"
+          },
+          "is_correct": {
+            "type": "boolean",
+            "title": "Is Correct"
+          },
+          "points_awarded": {
+            "type": "integer",
+            "title": "Points Awarded"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question_id",
+          "vocabulary_id",
+          "selected_answer",
+          "correct_answer",
+          "is_correct",
+          "points_awarded",
+          "explanation"
+        ],
+        "title": "QuizAnswerFeedbackOut"
+      },
+      "QuizAnswerSubmitItem": {
+        "properties": {
+          "question_id": {
+            "type": "integer",
+            "title": "Question Id"
+          },
+          "selected_answer": {
+            "type": "string",
+            "title": "Selected Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question_id",
+          "selected_answer"
+        ],
+        "title": "QuizAnswerSubmitItem"
+      },
+      "QuizQuestionPublicOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "vocabulary_id": {
+            "type": "integer",
+            "title": "Vocabulary Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "audio_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "vocabulary_id",
+          "type",
+          "prompt",
+          "options"
+        ],
+        "title": "QuizQuestionPublicOut",
+        "description": "Public quiz question payload — NEVER exposes correct_answer."
+      },
+      "QuizStartResponse": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "title": "Attempt Id"
+          },
+          "topic_id": {
+            "type": "integer",
+            "title": "Topic Id"
+          },
+          "topic_name_en": {
+            "type": "string",
+            "title": "Topic Name En"
+          },
+          "topic_name_vi": {
+            "type": "string",
+            "title": "Topic Name Vi"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuizQuestionPublicOut"
+            },
+            "type": "array",
+            "title": "Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "topic_id",
+          "topic_name_en",
+          "topic_name_vi",
+          "questions"
+        ],
+        "title": "QuizStartResponse"
+      },
+      "QuizSubmitRequest": {
+        "properties": {
+          "attempt_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attempt Id"
+          },
+          "topic_id": {
+            "type": "integer",
+            "title": "Topic Id"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/QuizAnswerSubmitItem"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "topic_id",
+          "answers"
+        ],
+        "title": "QuizSubmitRequest"
+      },
+      "QuizSubmitResponse": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "title": "Attempt Id"
+          },
+          "topic_id": {
+            "type": "integer",
+            "title": "Topic Id"
+          },
+          "total_questions": {
+            "type": "integer",
+            "title": "Total Questions"
+          },
+          "first_try_correct": {
+            "type": "integer",
+            "title": "First Try Correct"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "accuracy_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy Percent"
+          },
+          "feedback": {
+            "items": {
+              "$ref": "#/components/schemas/QuizAnswerFeedbackOut"
+            },
+            "type": "array",
+            "title": "Feedback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "topic_id",
+          "total_questions",
+          "first_try_correct",
+          "score",
+          "accuracy_percent",
+          "feedback"
+        ],
+        "title": "QuizSubmitResponse"
+      },
+      "RecommendationResponse": {
+        "properties": {
+          "reason_vi": {
+            "type": "string",
+            "title": "Reason Vi"
+          },
+          "due_review_words": {
+            "items": {
+              "$ref": "#/components/schemas/VocabularyOut"
+            },
+            "type": "array",
+            "title": "Due Review Words"
+          },
+          "suggested_topic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TopicOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scannable_suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/VocabularyOut"
+            },
+            "type": "array",
+            "title": "Scannable Suggestions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason_vi"
+        ],
+        "title": "RecommendationResponse"
+      },
+      "RefreshRequest": {
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "minLength": 16,
+            "title": "Refresh Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "title": "RefreshRequest"
+      },
+      "RegisterRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 3,
+            "pattern": "^[a-zA-Z0-9_.-]+$",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 6,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "RegisterRequest"
+      },
+      "ResolvedLabelItem": {
+        "properties": {
+          "model_label": {
+            "type": "string",
+            "title": "Model Label"
+          },
+          "supported": {
+            "type": "boolean",
+            "title": "Supported"
+          },
+          "in_selected_topic": {
+            "type": "boolean",
+            "title": "In Selected Topic",
+            "default": true
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "vocabulary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VocabularyOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_label",
+          "supported"
+        ],
+        "title": "ResolvedLabelItem"
+      },
+      "ReviewQueueItemOut": {
+        "properties": {
+          "vocabulary": {
+            "$ref": "#/components/schemas/VocabularyOut"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "correct_count": {
+            "type": "integer",
+            "title": "Correct Count"
+          },
+          "attempt_count": {
+            "type": "integer",
+            "title": "Attempt Count"
+          },
+          "next_review_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Review At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vocabulary",
+          "status",
+          "correct_count",
+          "attempt_count",
+          "next_review_at"
+        ],
+        "title": "ReviewQueueItemOut"
+      },
+      "ReviewSubmitRequest": {
+        "properties": {
+          "vocabulary_id": {
+            "type": "integer",
+            "title": "Vocabulary Id"
+          },
+          "is_correct": {
+            "type": "boolean",
+            "title": "Is Correct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vocabulary_id",
+          "is_correct"
+        ],
+        "title": "ReviewSubmitRequest"
+      },
+      "RewardOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name_vi": {
+            "type": "string",
+            "title": "Name Vi"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "earned": {
+            "type": "boolean",
+            "title": "Earned",
+            "default": false
+          },
+          "awarded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Awarded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name_vi",
+          "description",
+          "icon"
+        ],
+        "title": "RewardOut"
+      },
+      "ScanBatchCreate": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id",
+            "default": "yolo11n-coco"
+          },
+          "scan_mode": {
+            "type": "string",
+            "enum": [
+              "SCAN-01",
+              "SCAN-02",
+              "SCAN-03",
+              "SCAN-04",
+              "SCAN-05",
+              "SCAN-06",
+              "SCAN-07",
+              "SCAN-08",
+              "SCAN-09"
+            ],
+            "title": "Scan Mode",
+            "default": "SCAN-01"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScanRecordCreate"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ScanBatchCreate"
+      },
+      "ScanHistoryOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "scan_mode": {
+            "type": "string",
+            "title": "Scan Mode"
+          },
+          "vocabulary_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vocabulary Id"
+          },
+          "word": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Word"
+          },
+          "meaning_vi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meaning Vi"
+          },
+          "raw_label": {
+            "type": "string",
+            "title": "Raw Label"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "model_id",
+          "scan_mode",
+          "vocabulary_id",
+          "raw_label",
+          "confidence",
+          "created_at"
+        ],
+        "title": "ScanHistoryOut"
+      },
+      "ScanRecordCreate": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id",
+            "default": "yolo11n-coco"
+          },
+          "scan_mode": {
+            "type": "string",
+            "enum": [
+              "SCAN-01",
+              "SCAN-02",
+              "SCAN-03",
+              "SCAN-04",
+              "SCAN-05",
+              "SCAN-06",
+              "SCAN-07",
+              "SCAN-08",
+              "SCAN-09"
+            ],
+            "title": "Scan Mode",
+            "default": "SCAN-01"
+          },
+          "vocabulary_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vocabulary Id"
+          },
+          "raw_label": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Raw Label"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "raw_label",
+          "confidence"
+        ],
+        "title": "ScanRecordCreate"
+      },
+      "SttVerifyRequest": {
+        "properties": {
+          "target_word": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Target Word"
+          },
+          "recognized_text": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Recognized Text"
+          },
+          "vocabulary_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vocabulary Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target_word",
+          "recognized_text"
+        ],
+        "title": "SttVerifyRequest"
+      },
+      "SttVerifyResponse": {
+        "properties": {
+          "matched": {
+            "type": "boolean",
+            "title": "Matched"
+          },
+          "target_word": {
+            "type": "string",
+            "title": "Target Word"
+          },
+          "recognized_text": {
+            "type": "string",
+            "title": "Recognized Text"
+          },
+          "normalized_recognized": {
+            "type": "string",
+            "title": "Normalized Recognized"
+          },
+          "feedback_vi": {
+            "type": "string",
+            "title": "Feedback Vi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "matched",
+          "target_word",
+          "recognized_text",
+          "normalized_recognized",
+          "feedback_vi"
+        ],
+        "title": "SttVerifyResponse"
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "refresh_token",
+          "expires_in",
+          "user"
+        ],
+        "title": "TokenResponse"
+      },
+      "TopicOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name_en": {
+            "type": "string",
+            "title": "Name En"
+          },
+          "name_vi": {
+            "type": "string",
+            "title": "Name Vi"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "icon_name": {
+            "type": "string",
+            "title": "Icon Name"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          },
+          "vocabulary_count": {
+            "type": "integer",
+            "title": "Vocabulary Count",
+            "default": 0
+          },
+          "scannable_count": {
+            "type": "integer",
+            "title": "Scannable Count",
+            "default": 0
+          },
+          "learned_count": {
+            "type": "integer",
+            "title": "Learned Count",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name_en",
+          "name_vi",
+          "description",
+          "icon_name",
+          "sort_order"
+        ],
+        "title": "TopicOut"
+      },
+      "TtsRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          },
+          "rate": {
+            "type": "number",
+            "maximum": 1.5,
+            "minimum": 0.5,
+            "title": "Rate",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TtsRequest"
+      },
+      "TtsResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "audio_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Url"
+          },
+          "fallback_device_tts": {
+            "type": "boolean",
+            "title": "Fallback Device Tts",
+            "default": false
+          },
+          "voice": {
+            "type": "string",
+            "title": "Voice"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "voice"
+        ],
+        "title": "TtsResponse"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserSettingsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "role",
+          "created_at"
+        ],
+        "title": "UserOut"
+      },
+      "UserSettingsOut": {
+        "properties": {
+          "locale": {
+            "type": "string",
+            "title": "Locale"
+          },
+          "speech_rate": {
+            "type": "number",
+            "title": "Speech Rate"
+          },
+          "voice": {
+            "type": "string",
+            "title": "Voice"
+          },
+          "daily_goal": {
+            "type": "integer",
+            "title": "Daily Goal"
+          },
+          "confidence_threshold": {
+            "type": "number",
+            "title": "Confidence Threshold"
+          }
+        },
+        "type": "object",
+        "required": [
+          "locale",
+          "speech_rate",
+          "voice",
+          "daily_goal",
+          "confidence_threshold"
+        ],
+        "title": "UserSettingsOut"
+      },
+      "UserSettingsUpdate": {
+        "properties": {
+          "locale": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 16
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale"
+          },
+          "speech_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.5,
+                "minimum": 0.5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speech Rate"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          },
+          "daily_goal": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Goal"
+          },
+          "confidence_threshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 0.95,
+                "minimum": 0.1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Threshold"
+          }
+        },
+        "type": "object",
+        "title": "UserSettingsUpdate"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VocabularyCreateRequest": {
+        "properties": {
+          "topic_id": {
+            "type": "integer",
+            "title": "Topic Id"
+          },
+          "word": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Word"
+          },
+          "ipa": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Ipa"
+          },
+          "part_of_speech": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Part Of Speech",
+            "default": "noun"
+          },
+          "meaning_vi": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Meaning Vi"
+          },
+          "example_en": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Example En"
+          },
+          "example_vi": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Example Vi"
+          },
+          "image_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Uri"
+          },
+          "is_scannable": {
+            "type": "boolean",
+            "title": "Is Scannable",
+            "default": false
+          },
+          "model_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Model Labels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "topic_id",
+          "word",
+          "ipa",
+          "meaning_vi",
+          "example_en",
+          "example_vi"
+        ],
+        "title": "VocabularyCreateRequest"
+      },
+      "VocabularyOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "topic_id": {
+            "type": "integer",
+            "title": "Topic Id"
+          },
+          "topic_name_en": {
+            "type": "string",
+            "title": "Topic Name En",
+            "default": ""
+          },
+          "topic_name_vi": {
+            "type": "string",
+            "title": "Topic Name Vi",
+            "default": ""
+          },
+          "word": {
+            "type": "string",
+            "title": "Word"
+          },
+          "ipa": {
+            "type": "string",
+            "title": "Ipa"
+          },
+          "part_of_speech": {
+            "type": "string",
+            "title": "Part Of Speech"
+          },
+          "meaning_vi": {
+            "type": "string",
+            "title": "Meaning Vi"
+          },
+          "example_en": {
+            "type": "string",
+            "title": "Example En"
+          },
+          "example_vi": {
+            "type": "string",
+            "title": "Example Vi"
+          },
+          "image_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Uri"
+          },
+          "audio_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Uri"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "is_scannable": {
+            "type": "boolean",
+            "title": "Is Scannable"
+          },
+          "verified_by_teacher": {
+            "type": "boolean",
+            "title": "Verified By Teacher"
+          },
+          "progress_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progress Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "topic_id",
+          "word",
+          "ipa",
+          "part_of_speech",
+          "meaning_vi",
+          "example_en",
+          "example_vi",
+          "level",
+          "is_scannable",
+          "verified_by_teacher"
+        ],
+        "title": "VocabularyOut"
+      },
+      "VocabularyResolveRequest": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id",
+            "default": "yolo11n-coco"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Labels"
+          },
+          "topic_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "labels"
+        ],
+        "title": "VocabularyResolveRequest"
+      },
+      "VocabularyResolveResponse": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ResolvedLabelItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "items"
+        ],
+        "title": "VocabularyResolveResponse"
+      },
+      "VocabularyUpdateRequest": {
+        "properties": {
+          "word": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Word"
+          },
+          "ipa": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ipa"
+          },
+          "part_of_speech": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Of Speech"
+          },
+          "meaning_vi": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meaning Vi"
+          },
+          "example_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Example En"
+          },
+          "example_vi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Example Vi"
+          },
+          "is_scannable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Scannable"
+          },
+          "verified_by_teacher": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By Teacher"
+          }
+        },
+        "type": "object",
+        "title": "VocabularyUpdateRequest"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

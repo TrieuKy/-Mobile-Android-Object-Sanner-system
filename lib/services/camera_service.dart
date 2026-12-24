@@ -4,6 +4,7 @@ class CameraService {
   CameraController? _controller;
 
   List<CameraDescription> _cameras = [];
+  FlashMode _flashMode = FlashMode.off;
 
   // Trả về controller hiện tại.
   CameraController? get controller => _controller;
@@ -14,8 +15,14 @@ class CameraService {
   // Kiểm tra camera đã được khởi tạo hay chưa.
   bool get isInitialized => _controller?.value.isInitialized ?? false;
 
+  FlashMode get flashMode => _flashMode;
+
+  bool get isFlashOn => _flashMode == FlashMode.torch;
+
   // Khởi tạo camera.
-  Future<void> initializeCamera() async {
+  Future<void> initializeCamera({
+    ResolutionPreset resolution = ResolutionPreset.medium,
+  }) async {
     await dispose();
 
     // Lấy danh sách camera trên thiết bị.
@@ -36,15 +43,21 @@ class CameraService {
 
     final controller = CameraController(
       selectedCamera,
-      ResolutionPreset.medium,
+      resolution,
       enableAudio: false,
       imageFormatGroup: ImageFormatGroup.yuv420,
     );
 
     _controller = controller;
+    _flashMode = FlashMode.off;
 
     try {
       await controller.initialize();
+      try {
+        await controller.setFlashMode(FlashMode.off);
+      } catch (_) {
+        // Một số máy ảo không hỗ trợ điều khiển flash.
+      }
     } catch (_) {
       await dispose();
       rethrow;
@@ -80,11 +93,44 @@ class CameraService {
     }
   }
 
+  // Chụp ảnh nét cho chế độ SCAN-03.
+  Future<XFile> takePicture() async {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) {
+      throw CameraException(
+        'CameraNotInitialized',
+        'Camera chưa sẵn sàng để chụp ảnh.',
+      );
+    }
+    if (controller.value.isStreamingImages) {
+      await controller.stopImageStream();
+    }
+    return controller.takePicture();
+  }
+
+  // Bật / tắt đèn flash nếu thiết bị hỗ trợ.
+  Future<bool> toggleFlash() async {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) {
+      return false;
+    }
+    final nextMode =
+        _flashMode == FlashMode.torch ? FlashMode.off : FlashMode.torch;
+    try {
+      await controller.setFlashMode(nextMode);
+      _flashMode = nextMode;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   // Giải phóng tài nguyên camera.
   Future<void> dispose() async {
     final controller = _controller;
 
     _controller = null;
+    _flashMode = FlashMode.off;
 
     if (controller != null) {
       try {
